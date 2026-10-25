@@ -1,51 +1,85 @@
 # GitHub Copilot Instructions for Rebound (Continued) Mod
 
 ## Mod Overview and Purpose
-The **Rebound (Continued)** mod revamps and enhances the original mod by AKreedz, introducing new dynamics and improvements in melee combat for RimWorld. The core feature of this mod is enabling pawns to rebound hostile projectiles using melee weapons, providing a tactical advantage in combat.
+Rebound (Continued) is an update of the AKreedz mod for RimWorld. It introduces a new trait called "Sword Master" that automatically appears when a pawn reaches a Melee skill of 20. The mod allows bullets to be rebounded by melee-wielding pawns, with the rebound chance determined by their Melee skill. It also includes support for customizable settings and translations.
 
 ## Key Features and Systems
-- **Sword Master Trait**: 
-  - A new trait automatically gained when a pawn reaches a melee skill of 20, although this auto-assignment can be disabled in settings. The trait can also have a random low chance of appearing naturally.
-  - Any trait can become a rebound-focused trait through mod extensions.
-
-- **Projectile Rebounding**:
-  - Bullets can be rebounded if the pawn is drafted and holding a melee weapon.
-  - Rebound chance formula: `0.5 * (Melee-skill / 10)`.
-  - Configurable speed limit for projectiles to be eligible for rebounding.
-  - A new setting allows projectiles to be blocked instead of rebounded.
-  - A new setting can disable rebound while the pawn is actively engaged in melee combat.
-
-- **Weapon Durability System**:
-  - When rebounding, melee weapons incur durability damage calculated as: `0.4 / (Melee-skill / 5)`.
-  - Weapons drop when durability reaches 1 to prevent destruction.
-  - Adjustable settings for weapon damage and base rebound chance.
-
-- **Settings and Mod Compatibility**:
-  - Supports Combat Extended (CE) mod.
-  - Integration features include support for custom trait extensions and adaptable skill level conditions.
-  - Allows for localization with Traditional Chinese translation.
+- **Sword Master Trait:** Automatically added to pawns with a Melee skill of 20.
+- **Rebound Mechanics:** Bullets can be rebounded with a chance based on the pawn's Melee skill.
+- **Weapon Durability:** Rebound actions cause weapon durability damage, with weapons being thrown to the ground when durability reaches 1.
+- **Settings:** Customizable settings for rebound chance, weapon damage, and block mechanics.
+- **Support for Mod Extensions:** Any trait can be a rebound trait through mod extensions.
+- **Customizable Trait Learning Levels:** Adjusts the level at which traits are learned.
+- **CE Support:** Compatibility with CE (Colonization Enhanced).
 
 ## Coding Patterns and Conventions
-- **Class Organization**: Files like `API.cs` and `Settings.cs` are used for configuration and API interactions, promoting modularity.
-- **Static Classes**: Utilized for functionality that doesn't need instance states, e.g., `CERebound` and `Projectile_ImpactSomething`.
-- **Mod Extensions**: The use of `DefModExtension` in `ProjectileInversion_ModExtension.cs` expands def capabilities, which eases integration with XML-based mod settings.
+- **Harmony Patching:** The mod uses Harmony for patching vanilla RimWorld methods.
+- **C# Classes and Methods:** All custom functionality is encapsulated in C# classes and methods.
+- **XML Definitions:** XML files are used for defining traits and other mod-specific content.
 
 ## XML Integration
-- **DefModExtension**: Extend trait properties via XML to allow more dynamic and modular gameplay trait specifications, enabling custom rebound traits.
-- **Settings Management**: XML files are utilized to configure default behaviors and option toggles, making it user-friendly to adjust mechanics from the settings menu.
+The mod uses XML files for defining new content such as traits. The main XML files are:
+- `Traits_PI.xml`: Defines the new Sword Master trait.
+- `AddInversionToTrait.xml`: Patches to add inversion capabilities to traits.
 
 ## Harmony Patching
-- **Harmony Library**: Used for method patching to safely alter game behavior without directly modifying original game code.
-- **Consistent Patches**: Organized in related class files ensuring separation of concern, e.g., `SkillRecord_Learn` and `Projectile_ImpactSomething`.
+Harmony is used to patch vanilla RimWorld methods to integrate the mod's functionality. Key patches include:
+- `SkillRecord_Learn`: Postfix patch to add the Sword Master trait when a pawn reaches a Melee skill of 20.
+- `BulletCE_Impact`: Prefix patch to handle bullet rebound logic.
+- `CEAPI`: Methods for checking projectile inversion and weapon durability.
 
 ## Suggestions for Copilot
-1. **Code Completion and Helper Functions**: Utilize Copilot to suggest boilerplate code or helper functions, such as for calculating projectile speeds or handling weapon durability.
-2. **Error Checking and Validation**: Automatically generate validation checks for settings, ensuring user-induced errors are minimized.
-3. **Refactoring Guidance**: Leverage Copilot to identify redundant or inefficient code segments, suggesting more optimal coding patterns.
-4. **XML Templates**: Suggest XML templates for setting up new mod extensions and trait definitions.
-5. **Harmony Patch Suggestions**: Recommend potential methods that may require patching and propose starting templates for Harmony patches.
+1. **Harmony Patching:** When suggesting code snippets, provide examples of Harmony patches similar to those used in the mod.
+2. **XML Definitions:** When suggesting XML content, refer to the existing `Traits_PI.xml` and `AddInversionToTrait.xml` files for structure and naming conventions.
+3. **C# Classes and Methods:** When suggesting C# code, follow the existing class and method structures, ensuring that new methods are properly encapsulated within their respective classes.
+4. **Durability and Rebound Logic:** When suggesting logic for rebounding bullets and handling weapon durability, provide examples based on the existing `BulletCE_Impact` and `CEAPI` classes.
+5. **Settings and Configuration:** When suggesting settings and configuration options, refer to the existing settings in the mod and ensure they follow the same pattern and naming conventions.
 
-By adhering to these structured guidelines and using the power of Copilot, development and maintenance of the **Rebound (Continued)** mod can be efficiently managed, ensuring a consistent and feature-rich user experience.
+## Example Usage
+### Harmony Patch Example
+csharp
+using HarmonyLib;
+using Verse;
+
+public class SkillRecord_Learn
+{
+    [HarmonyPostfix]
+    public static void Postfix(SkillRecord __instance, SkillDef skill, ref int xpChange)
+    {
+        if (skill == SkillDefOf.Melee && __instance.Level == 20)
+        {
+            __instance.pawn.story.traits.GainTrait(new Trait(TraitDefOf.PI_SwordMaster, 1));
+        }
+    }
+}
+
+
+### XML Definition Example
+xml
+<TraitDef name="PI_SwordMaster" label="Sword Master" description="A master of the sword who can deflect bullets." category="Skill" defName="PI_SwordMaster">
+    <degreeDatas>
+        <li degree="0" label="Sword Master" description="You can deflect bullets with your sword." />
+    </degreeDatas>
+</TraitDef>
+
+
+### C# Class Example
+csharp
+public class CERebound
+{
+    public CERebound()
+    {
+        // Constructor logic
+    }
+
+    public void CERebound()
+    {
+        // Main logic
+    }
+}
+
+
+By following these guidelines, GitHub Copilot can provide relevant and consistent suggestions for your Rebound (Continued) mod development.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -54,4 +88,11 @@ By adhering to these structured guidelines and using the power of Copilot, devel
 - When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
 - In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
 

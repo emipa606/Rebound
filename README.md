@@ -24,6 +24,7 @@ A brief explanation of the mod as I understand it:
 - Added CE-support
 - Any trait can be a rebound-trait by adding a mod-extension to it
 - Added setting to change the level where the trait is learned. Supports mods that increases the max-level of skills.
+- Added setting to disable the rebound chance when engaged in melee combat.
 
 ![Image](https://img.litet.net/logos/Notice.png)
 	
@@ -61,4 +62,4 @@ Weapons are automatically thrown to the ground when they reach 1
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/Rebound?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2068326756) | tags: rebound chance
+[![Image](https://img.shields.io/github/v/release/emipa606/Rebound?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2068326756) | rebound chance

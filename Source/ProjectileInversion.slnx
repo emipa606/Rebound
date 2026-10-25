@@ -10,13 +10,13 @@
   <Folder Name="/XML/Defs/TraitDefs/">
     <File Path="../Defs/TraitDefs/Traits_PI.xml" />
   </Folder>
-  <Folder Name="/XML/1.6/Patches/">
-    <File Path="../1.6/Patches/AddInversionToTrait.xml" />
-  </Folder>
   <Folder Name="/XML/About/">
     <File Path="../About/about.xml" />
   </Folder>
   <Folder Name="/XML/Languages/English/Keyed/">
     <File Path="../Languages/English/Keyed/Keys.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/AddInversionToTrait.xml" />
   </Folder>
 </Solution>
