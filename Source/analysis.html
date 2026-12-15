@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Rebound (Continued) analysis</title>
+</head>
+<body>
+<h1>Rebound (Continued) analysis</h1>
+<h3 id="recommendations">Recommendations</h3>
+<h4 id="highest-priority">Highest Priority</h4>
+<p><strong>Issue 1: Rebound (Continued)</strong></p>
+<ul>
+<li><strong>Priority:</strong> High</li>
+<li><strong>Title:</strong> Combat Extended patch throws TypeInitializationException</li>
+<li><strong>Implementation Idea:</strong> Update the Harmony patch to correctly handle the new <code>LocalTargetInfo</code> type for <code>ProjectileCE.intendedTarget</code>. This involves modifying the patch to accept <code>LocalTargetInfo</code> instead of <code>Thing</code>.</li>
+<li><strong>Confidence:</strong> High</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/Mxh0L8X1">Trello Card</a></li>
+</ul>
+<p><strong>Issue 2: Rebound (Continued)</strong></p>
+<ul>
+<li><strong>Priority:</strong> High</li>
+<li><strong>Title:</strong> Bullet reflection not working with Combat Extended</li>
+<li><strong>Implementation Idea:</strong> Similar to Issue 1, update the Harmony patch to correctly handle the new <code>LocalTargetInfo</code> type for <code>ProjectileCE.intendedTarget</code>. This should resolve the patching error and enable bullet reflection.</li>
+<li><strong>Confidence:</strong> High</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/TkLpKT4p">Trello Card</a></li>
+</ul>
+<p><strong>Issue 3: Rebound (Continued)</strong></p>
+<ul>
+<li><strong>Priority:</strong> High</li>
+<li><strong>Title:</strong> Harmony patch error in <code>CERebound</code></li>
+<li><strong>Implementation Idea:</strong> Update the Harmony patch to correctly handle the new <code>LocalTargetInfo</code> type for <code>ProjectileCE.intendedTarget</code>. This will resolve the type mismatch and allow the patch to apply successfully.</li>
+<li><strong>Confidence:</strong> High</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/ZUpha2qv">Trello Card</a></li>
+</ul>
+<h3 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h3>
+<ul>
+<li><strong>Title:</strong> Consider optimizing method <code>isProjectileTooFast</code> for performance</li>
+<li><strong>Implementation Idea:</strong> Review the logic in <code>isProjectileTooFast</code> to ensure it is efficient. If possible, cache results for repeated calls with the same parameters.</li>
+<li><strong>Confidence:</strong> Medium</li>
+<li><strong>Source:</strong> Semantic summary (no Trello card)</li>
+</ul>
+<h3 id="deferred-work">Deferred-work</h3>
+<ul>
+<li><p><strong>Issue 1: Rebound (Continued)</strong></p>
+<ul>
+<li><strong>Priority:</strong> Low</li>
+<li><strong>Title:</strong> Combat Extended patch throws TypeInitializationException</li>
+<li><strong>Implementation Idea:</strong> Investigate further if additional changes are needed beyond updating the Harmony patch to handle the new <code>LocalTargetInfo</code> type.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/Mxh0L8X1">Trello Card</a></li>
+</ul>
+</li>
+<li><p><strong>Issue 2: Rebound (Continued)</strong></p>
+<ul>
+<li><strong>Priority:</strong> Low</li>
+<li><strong>Title:</strong> Bullet reflection not working with Combat Extended</li>
+<li><strong>Implementation Idea:</strong> Investigate further if additional changes are needed beyond updating the Harmony patch to handle the new <code>LocalTargetInfo</code> type.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/TkLpKT4p">Trello Card</a></li>
+</ul>
+</li>
+<li><p><strong>Issue 3: Rebound (Continued)</strong></p>
+<ul>
+<li><strong>Priority:</strong> Low</li>
+<li><strong>Title:</strong> Harmony patch error in <code>CERebound</code></li>
+<li><strong>Implementation Idea:</strong> Investigate further if additional changes are needed beyond updating the Harmony patch to handle the new <code>LocalTargetInfo</code> type.</li>
+<li><strong>Confidence:</strong> Low</li>
+<li><strong>Source:</strong> Trello card <a href="https://trello.com/c/ZUpha2qv">Trello Card</a></li>
+</ul>
+</li>
+</ul>
+
+</body>
+</html>
